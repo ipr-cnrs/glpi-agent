@@ -10,6 +10,7 @@ glpi-agent
      * [Service](#service)
      * [Cron Configuration](#cron-configuration)
 1. [Debian dedicated variables](#debian-dedicated-variables)
+1. [Redhat dedicated variables](#redhat-dedicated-variables)
 1. [Rocky dedicated variables](#rocky-dedicated-variables)
 1. [Development](#development)
 1. [License](#license)
@@ -106,7 +107,7 @@ glpi_agent__package_name:
   - glpi-agent
 ```
 
-#### Debian glpi_agent__package_url
+#### Debian/Redhat glpi_agent__package_url
 The URL used to download .deb package for GLPI Agent.
 eg for version **1.5** :
 https://github.com/glpi-project/glpi-agent/releases/download/1.5/glpi-agent_1.5-1_all.deb
@@ -285,9 +286,7 @@ glpi_agent__cron_command: 'sleep $(( RANDOM \\% 3600 )); /bin/glpi-agent'
 
 </details>
 
-
 ## Debian dedicated variables
-
 These variables can't be overrided by the user.
 
 ### Packages and installation for Debian
@@ -421,6 +420,13 @@ glpi_agent__depends_packages:
   - perl-URI
   - perl-vars
   - perl-XML-LibXML
+```
+## Redhat dedicated variables
+#### glpi_agent_install_redhat_pkgs
+
+``` yml
+glpi_agent_install_redhat_pkgs:
+  - perl
 ```
 
 #### Rocky glpi_agent__recommends_packages
