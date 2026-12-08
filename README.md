@@ -355,6 +355,13 @@ glpi_agent__suggests_packages:
   - read-edid
 ```
 
+## Redhat dedicated variables
+#### glpi_agent_install_redhat_pkgs
+
+``` yml
+glpi_agent_install_redhat_pkgs:
+  - perl
+```
 
 ## Rocky dedicated variables
 
@@ -420,13 +427,6 @@ glpi_agent__depends_packages:
   - perl-URI
   - perl-vars
   - perl-XML-LibXML
-```
-## Redhat dedicated variables
-#### glpi_agent_install_redhat_pkgs
-
-``` yml
-glpi_agent_install_redhat_pkgs:
-  - perl
 ```
 
 #### Rocky glpi_agent__recommends_packages
