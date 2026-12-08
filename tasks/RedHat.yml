@@ -15,7 +15,7 @@
   yum:
     name: "{{ item }}"
     state: present
-  loop: "{{ glpiagent_install_redhat_pkgs }}"
+  loop: "{{ glpi_agent_install_redhat_pkgs }}"
 
 - name: Install package
   yum:
