@@ -1,4 +1,4 @@
 ---
 
-glpiagent_install_redhat_pkgs:
+glpi_agent_install_redhat_pkgs:
   - perl
