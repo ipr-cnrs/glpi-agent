@@ -29,13 +29,13 @@ glpi_agent__install_from_url: false
 #### glpi_agent__version [[[
 # **String**. GLPI Agent version to install.
 # Default value:
-glpi_agent__version: '1.5-1'
+glpi_agent__version: '1.21-1'
 # ]]]
 
 #### glpi_agent__major_version [[[
 # **String**. Extract the major version in order to build
 # glpi_agent__package_url variable.
-# * eg. for the last version (1.5-1), it will become **1.5**.
+# * eg. for the last version (1.21-1), it will become **1.21**.
 # Default value:
 glpi_agent__major_version: '{{ glpi_agent__version.split("-")[0] }}'
 # ]]]
@@ -49,8 +49,8 @@ glpi_agent__package_name:
 
 #### Debian glpi_agent__package_url [[[
 # The URL used to download .deb package for GLPI Agent.
-# eg for version **1.5** :
-# https://github.com/glpi-project/glpi-agent/releases/download/1.5/glpi-agent_1.5-1_all.deb
+# eg for version **1.21** :
+# https://github.com/glpi-project/glpi-agent/releases/download/1.21/glpi-agent_1.21-1_all.deb
 # Default value:
 glpi_agent__package_url: >-
   {%- if (ansible_os_family in ["Debian"]) -%}

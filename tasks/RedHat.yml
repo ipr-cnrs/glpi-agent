@@ -1,0 +1,25 @@
+---
+
+- name: Checking EPEL repo is present for depends
+  yum:
+    name: "https://dl.fedoraproject.org/pub/epel/epel-release-latest-{{ ansible_distribution_major_version }}.noarch.rpm"
+    state: present
+  when: ansible_distribution_major_version | int > 6
+
+- name: System | Repositories | Add CRB repository for RHEL
+  ansible.builtin.shell: 'subscription-manager repos --enable codeready-builder-for-rhel-{{ ansible_distribution_major_version }}-$(arch)-rpms'
+  when: ansible_distribution_major_version | int >= 8
+
+
+- name: Install dependances
+  yum:
+    name: "{{ item }}"
+    state: present
+  loop: "{{ glpi_agent_install_redhat_pkgs }}"
+
+- name: Install package
+  yum:
+    name: "{{ glpi_agent__package_url }}"
+    disable_gpg_check: true
+    state: present
+

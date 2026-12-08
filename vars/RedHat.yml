@@ -1,0 +1,4 @@
+---
+
+glpi_agent_install_redhat_pkgs:
+  - perl
